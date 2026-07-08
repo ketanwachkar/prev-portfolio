@@ -1,0 +1,756 @@
+<!doctype html>
+
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Ketan Wachkar | Frontend Architect</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <style>
+    body {
+      background-color: #0d141d;
+      color: #dce3f0;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: rgba(25, 32, 41, 0.4);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.05);
+    }
+
+    .neon-glow-blue {
+      box-shadow: 0 0 20px rgba(173, 198, 255, 0.2);
+    }
+
+    .neon-glow-purple {
+      box-shadow: 0 0 20px rgba(208, 188, 255, 0.2);
+    }
+
+    .mesh-gradient {
+      background:
+        radial-gradient(at 0% 0%,
+          hsla(220, 100%, 65%, 0.1) 0,
+          transparent 50%),
+        radial-gradient(at 50% 0%,
+          hsla(260, 100%, 65%, 0.1) 0,
+          transparent 50%),
+        radial-gradient(at 100% 0%,
+          hsla(190, 100%, 65%, 0.1) 0,
+          transparent 50%),
+        radial-gradient(at 50% 50%,
+          hsla(220, 100%, 65%, 0.05) 0,
+          transparent 50%);
+      background-size: 200% 200%;
+      animation: gradient-move 15s ease infinite alternate;
+    }
+
+    @keyframes gradient-move {
+      0% {
+        background-position: 0% 0%;
+      }
+
+      100% {
+        background-position: 100% 100%;
+      }
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings:
+        "FILL" 0,
+        "wght" 400,
+        "GRAD" 0,
+        "opsz" 24;
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    .animate-marquee {
+      animation: marquee 20s linear infinite;
+    }
+
+    /* Banner Glow Animation */
+    @keyframes border-glow {
+
+      0%,
+      100% {
+        border-color: rgba(173, 198, 255, 0.2);
+        box-shadow:
+          0 0 15px rgba(173, 198, 255, 0.1),
+          inset 0 0 15px rgba(173, 198, 255, 0.05);
+      }
+
+      50% {
+        border-color: rgba(173, 198, 255, 0.6);
+        box-shadow:
+          0 0 30px rgba(173, 198, 255, 0.3),
+          inset 0 0 20px rgba(173, 198, 255, 0.1);
+      }
+    }
+
+    .hero-glow-border {
+      border: 1px solid rgba(173, 198, 255, 0.2);
+      animation: border-glow 4s ease-in-out infinite;
+    }
+
+    /* Project Slider Auto-Scroll */
+    @keyframes project-scroll {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(calc(-100% - 24px));
+      }
+    }
+
+    .project-track {
+      display: flex;
+      gap: 24px;
+      animation: project-scroll 40s linear infinite;
+    }
+
+    .project-track:hover {
+      animation-play-state: paused;
+    }
+  </style>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "secondary-fixed": "#e9ddff",
+            secondary: "#d0bcff",
+            "on-secondary-fixed": "#23005c",
+            "tertiary-container": "#009eb9",
+            tertiary: "#4cd7f6",
+            "primary-container": "#4d8eff",
+            "on-tertiary": "#003640",
+            "surface-container-low": "#151c25",
+            surface: "#0d141d",
+            "surface-container": "#192029",
+            "surface-dim": "#0d141d",
+            "on-primary": "#002e6a",
+            "on-error-container": "#ffdad6",
+            "surface-container-highest": "#2e353f",
+            "surface-container-high": "#232a34",
+            "outline-variant": "#424754",
+            "inverse-primary": "#005ac2",
+            "secondary-fixed-dim": "#d0bcff",
+            "inverse-surface": "#dce3f0",
+            "secondary-container": "#571bc1",
+            "on-secondary-container": "#c4abff",
+            "on-tertiary-container": "#002f38",
+            "on-tertiary-fixed": "#001f26",
+            "tertiary-fixed-dim": "#4cd7f6",
+            "on-primary-fixed": "#001a42",
+            "on-secondary-fixed-variant": "#5516be",
+            primary: "#adc6ff",
+            outline: "#8c909f",
+            "inverse-on-surface": "#2a313b",
+            "tertiary-fixed": "#acedff",
+            "on-background": "#dce3f0",
+            "on-surface": "#dce3f0",
+            "primary-fixed-dim": "#adc6ff",
+            "on-primary-container": "#00285d",
+            "on-error": "#690005",
+            error: "#ffb4ab",
+            "surface-variant": "#2e353f",
+            background: "#0d141d",
+            "error-container": "#93000a",
+            "surface-container-lowest": "#080f17",
+            "surface-tint": "#adc6ff",
+            "primary-fixed": "#d8e2ff",
+            "on-primary-fixed-variant": "#004395",
+            "on-secondary": "#3c0091",
+            "on-tertiary-fixed-variant": "#004e5c",
+            "on-surface-variant": "#c2c6d6",
+            "surface-bright": "#333a44",
+          },
+          borderRadius: {
+            DEFAULT: "0.125rem",
+            lg: "0.25rem",
+            xl: "0.5rem",
+            full: "0.75rem",
+          },
+          spacing: {
+            unit: "4px",
+            "section-gap": "120px",
+            "margin-safe": "32px",
+            gutter: "24px",
+            "container-max": "1200px",
+          },
+          fontFamily: {
+            "body-md": ["inter"],
+            "label-mono": ["jetbrainsMono"],
+            "body-lg": ["inter"],
+            "headline-md": ["inter"],
+            "headline-lg": ["inter"],
+            "display-lg": ["inter"],
+            "headline-lg-mobile": ["inter"],
+          },
+          fontSize: {
+            "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+            "label-mono": [
+              "14px",
+              {
+                lineHeight: "1.0",
+                letterSpacing: "0.05em",
+                fontWeight: "500",
+              },
+            ],
+            "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+            "headline-md": ["32px", { lineHeight: "1.3", fontWeight: "600" }],
+            "headline-lg": [
+              "48px",
+              {
+                lineHeight: "1.2",
+                letterSpacing: "-0.02em",
+                fontWeight: "700",
+              },
+            ],
+            "display-lg": [
+              "72px",
+              {
+                lineHeight: "1.1",
+                letterSpacing: "-0.04em",
+                fontWeight: "800",
+              },
+            ],
+            "headline-lg-mobile": [
+              "32px",
+              {
+                lineHeight: "1.2",
+                letterSpacing: "-0.02em",
+                fontWeight: "700",
+              },
+            ],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="font-body-md text-on-surface selection:bg-primary/30">
+  <!-- Top Navigation Bar -->
+  <header
+    class="fixed top-0 w-full z-50 bg-surface/30 backdrop-blur-xl border-b border-white/5 shadow-[0_0_20px_rgba(173,198,255,0.1)]">
+    <nav class="flex justify-between items-center max-w-container-max mx-auto px-margin-safe py-4">
+      <div class="font-display-lg text-headline-md tracking-tighter text-primary">
+        KW
+      </div>
+      <div class="hidden md:flex items-center gap-8 font-body-md text-body-md">
+        <a class="text-primary border-b-2 border-primary pb-1 drop-shadow-[0_0_8px_rgba(173,198,255,0.8)]"
+          href="#projects">Projects</a>
+        <a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300"
+          href="#experience">Experience</a>
+        <a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300" href="#about">About</a>
+        <a class="text-on-surface-variant hover:text-on-surface transition-colors duration-300"
+          href="#contact">Contact</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <button
+          class="hidden md:flex material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">
+          terminal
+        </button>
+        <button class="material-symbols-outlined text-on-surface-variant hover:text-primary transition-colors">
+          dark_mode
+        </button>
+        <a class="px-6 py-2 bg-primary/10 border border-primary/20 text-primary rounded-full hover:bg-primary/20 transition-all font-label-mono text-label-mono"
+          href="./resume/Ketan_Wachkar.pdf" download="./resume/Ketan_Wachkar.pdf">Resume</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden mesh-gradient">
+      <!-- Animated Background Elements -->
+      <div class="absolute top-1/4 -left-20 w-96 h-96 bg-primary/10 rounded-full blur-[120px]"></div>
+      <div class="absolute bottom-1/4 -right-20 w-96 h-96 bg-secondary/10 rounded-full blur-[120px]"></div>
+      <div
+        class="max-w-container-max mx-auto px-margin-safe text-center relative z-10 hero-glow-border p-12 md:p-20 rounded-[3rem] glass-panel">
+        <div class="inline-block px-4 py-1 mb-6 rounded-full glass-panel border-primary/20">
+          <span class="font-label-mono text-label-mono text-primary flex items-center gap-2"><span
+              class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+            Available for you</span>
+        </div>
+        <h1
+          class="font-display-lg text-display-lg max-w-4xl mx-auto mb-8 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/40">
+          Frontend Developer Crafting Interactive Digital Experiences
+        </h1>
+        <div class="font-label-mono text-headline-md text-secondary mb-12 h-10">
+          Reactjs Developer
+        </div>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+          <button
+            class="px-8 py-4 bg-primary text-on-primary font-headline-md text-body-lg rounded-xl hover:shadow-[0_0_30px_rgba(173,198,255,0.4)] transition-all flex items-center gap-3 active:scale-95">
+            View Projects
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </button>
+          <a class="px-8 py-4 glass-panel text-on-surface font-headline-md text-body-lg rounded-xl hover:bg-white/5 transition-all flex items-center gap-3 active:scale-95"
+            href="./resume/Ketan_Wachkar.pdf" download="./resume/Ketan_Wachkar.pdf">
+            Download Resume
+            <span class="material-symbols-outlined">download</span>
+          </a>
+        </div>
+      </div>
+      <!-- Floating Code Snippet Overlay -->
+      <div
+        class="absolute hidden xl:block top-1/3 left-10 glass-panel p-4 rounded-xl rotate-[-6deg] opacity-40 hover:opacity-100 transition-opacity">
+        <pre class="font-label-mono text-xs text-primary">
+const developer = {
+  name: "Ketan",
+  role: "Frontend Architect",
+  passion: "3D Web &amp; AI"
+};</pre>
+      </div>
+      <div
+        class="absolute hidden xl:block bottom-1/4 right-10 glass-panel p-4 rounded-xl rotate-[6deg] opacity-40 hover:opacity-100 transition-opacity">
+        <pre class="font-label-mono text-xs text-secondary">
+&lt;Canvas&gt;
+  &lt;Experience /&gt;
+  &lt;OrbitControls /&gt;
+&lt;/Canvas&gt;</pre>
+      </div>
+    </section>
+    <!-- About Section -->
+    <section class="py-section-gap max-w-container-max mx-auto px-margin-safe" id="about">
+      <div class="grid lg:grid-cols-2 gap-gutter items-center">
+        <div class="space-y-8">
+          <h2 class="font-headline-lg text-headline-lg">
+            Bridging Design <br /><span class="text-primary">&amp; Engineering</span>
+          </h2>
+          <p class="font-body-lg text-body-lg text-on-surface-variant max-w-lg">
+            I am a specialized Frontend Engineer with a focus on building
+            complex, high-performance web applications using
+            <span class="text-primary">React.js</span> and
+            <span class="text-secondary">Next.js</span>. My approach blends
+            technical precision with cinematic visual storytelling, often
+            integrating
+            <span class="text-tertiary">AI-assisted development</span>
+            workflows to push the boundaries of what's possible on the web.
+          </p>
+          <div class="flex gap-4">
+            <div class="glass-panel p-6 rounded-2xl flex-1 text-center">
+              <div class="font-display-lg text-headline-lg text-primary">
+                4+
+              </div>
+              <div class="font-label-mono text-label-mono uppercase tracking-widest text-outline">
+                Years Exp
+              </div>
+            </div>
+            <div class="glass-panel p-6 rounded-2xl flex-1 text-center">
+              <div class="font-display-lg text-headline-lg text-secondary">
+                25+
+              </div>
+              <div class="font-label-mono text-label-mono uppercase tracking-widest text-outline">
+                Projects
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="relative group">
+          <div
+            class="absolute -inset-1 bg-gradient-to-r from-primary to-secondary rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-1000">
+          </div>
+          <div class="relative aspect-square rounded-2xl overflow-hidden glass-panel">
+            <img alt="Ketan Wachkar"
+              class="w-full h-full object-cover transition-all duration-700 hover:scale-105 shadow-[0_0_40px_rgba(173,198,255,0.15)]"
+              src="https://lh3.googleusercontent.com/aida/ADBb0uhYwoosJwHQBoCK5LtnBrqHZZyNn04A3tJWqgCsaoveCZVSMzRsJhNiuQ-cw7_k3HP1zEu_823dhy9W3yUxkwUkOJlLqruvGHn8_VtUQxSd-1Rv9T8DOGUqTgwZ_OkF2OrWfXswGSCqlAa4-T5EDDkucMAlT7nyRh_INTCuKZSTn0OmZT5LBb6tF_fATnLyFF-t_8kyl2bjbEJGU3qKBvi-NM37-wACk7C48S_9FVqsiJcZV_HiF2RK0PebUwUdzP04uAATJO1p9g" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Projects Bento Grid -->
+    <section class="py-section-gap bg-surface-container-lowest/50" id="projects">
+      <div class="max-w-container-max mx-auto px-margin-safe overflow-hidden">
+        <div class="flex justify-between items-end mb-16">
+          <div>
+            <span class="font-label-mono text-label-mono text-secondary uppercase tracking-[0.2em]">Portfolio</span>
+            <h2 class="font-headline-lg text-headline-lg mt-2">
+              Featured Works
+            </h2>
+          </div>
+          <div class="flex items-center gap-6">
+            <div class="flex gap-2">
+              <button
+                class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary/10 hover:border-primary/50 transition-all text-on-surface-variant hover:text-primary"
+                onclick="
+                    document
+                      .getElementById('project-slider')
+                      .scrollBy({ left: -400, behavior: 'smooth' })
+                  ">
+                <span class="material-symbols-outlined">chevron_left</span>
+              </button>
+              <button
+                class="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center hover:bg-primary/10 hover:border-primary/50 transition-all text-on-surface-variant hover:text-primary"
+                onclick="
+                    document
+                      .getElementById('project-slider')
+                      .scrollBy({ left: 400, behavior: 'smooth' })
+                  ">
+                <span class="material-symbols-outlined">chevron_right</span>
+              </button>
+            </div>
+            <a class="hidden md:flex font-label-mono text-label-mono text-primary items-center gap-2 group" href="#">
+              VIEW ALL PROJECTS
+              <span
+                class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
+            </a>
+          </div>
+        </div>
+        <div class="relative overflow-hidden" id="project-slider">
+          <div class="project-track">
+            <!-- Set 1 -->
+            <div
+              class="min-w-[85%] md:min-w-[60%] snap-center group relative rounded-3xl overflow-hidden glass-panel border-white/5 shrink-0">
+              <div class="aspect-video relative overflow-hidden">
+                <img alt="iGaming Platform"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqABWnXnqsrVEobWrlb1zctofW_zOSqexXX0rcQze54t4pQlV9ZtvCdbiDwofF7WDy7bP-dUZxg2Hsh23yc0wtvxWlTNo0BKjLUCExMawPml18eJB-ND6wH2jyDt6xPoJbpyQ9p3M7DVsEwneuFmbY2xtoZ8Ql2t2exclJR-Hic5Q9C6Kf7AsmyijbBg8QUVzlTVoA0fdsLi86hT-CqX5ioZzoYhnaK5fH_4eb9-cDSDHpwtPq4ZGRygM1n1bMTOxccCvQfTt7r0k" />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-80">
+                </div>
+              </div>
+              <div class="absolute bottom-0 p-8 w-full">
+                <div class="flex gap-2 mb-4">
+                  <span
+                    class="px-3 py-1 bg-primary/20 text-primary font-label-mono text-xs rounded-full">WebSockets</span>
+                  <span
+                    class="px-3 py-1 bg-tertiary-container/20 text-tertiary font-label-mono text-xs rounded-full">Real-time</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md mb-2">
+                  iGaming Platform
+                </h3>
+                <p class="text-on-surface-variant max-w-md">
+                  Next-gen iGaming ecosystem with real-time odds and seamless
+                  betting workflows.
+                </p>
+              </div>
+            </div>
+            <div
+              class="min-w-[85%] md:min-w-[60%] snap-center group relative rounded-3xl overflow-hidden glass-panel border-white/5 shrink-0">
+              <div class="aspect-video relative overflow-hidden">
+                <img alt="Premium Casino Suite"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuAH5L_Ur7Y7oNNDftkuxFdajamWuBO8DFtJkfbFhNUQhxHZdTlZOy34HUyFgZrQRCcBf1dnGB6wiNXjUUZwS3h_OQ1Hp3FwO8aSZIxQkmFn3COKYoVjOKmTyMFqqBTCqDzvGQM-Edky2ImYY6R1ZV9ic-Xeqyaq2UyePk4RfdNeX5cXlyvqa4PmhmvLQVdw8p9XNOEQKVlyKb_QudH_wKaOQZvj0QV9e2Ft2PKOMBTcVTmk2oZVPjEiNQ1QMgeLTnWH4PQvu1IR8fQ" />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-80">
+                </div>
+              </div>
+              <div class="absolute bottom-0 p-8 w-full">
+                <div class="flex gap-2 mb-4">
+                  <span class="px-3 py-1 bg-primary/20 text-primary font-label-mono text-xs rounded-full">Next.js</span>
+                  <span class="px-3 py-1 bg-secondary/20 text-secondary font-label-mono text-xs rounded-full">Live
+                    Dealer</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md mb-2">
+                  Premium Casino Suite
+                </h3>
+                <p class="text-on-surface-variant max-w-md">
+                  A luxurious digital casino experience featuring interactive
+                  tables and live dealer integration.
+                </p>
+              </div>
+            </div>
+            <div
+              class="min-w-[85%] md:min-w-[60%] snap-center group relative rounded-3xl overflow-hidden glass-panel border-white/5 shrink-0">
+              <div class="aspect-video relative overflow-hidden">
+                <img alt="Wind Turbine Project"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuACNQ-JuK9j74qMsHGrfWk4ueYm0GAL6_vWuU5XUZ5R_0pSO8xCy17005sqmbOxYfUewYMW-LEGptUd0BKaSMHaOtMeE1vZp0szXiTFscrYXYwrIHLsJVUrX01u7x8jLgA5Oj_9Y15nyE6mSaVRQWHSo44q7pyHE2AA6vgk34FKl0AzZoAnLxHuaY-mcndXRqusCxBsMBzX63g4tP8jUMm6NSLcyF82zuSXTkM1cuoGmiq0rWbgQTn7rp8CIk_xATzLdcullrXJCag" />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-80">
+                </div>
+              </div>
+              <div class="absolute bottom-0 p-8 w-full">
+                <div class="flex gap-2 mb-4">
+                  <span
+                    class="px-3 py-1 bg-primary/20 text-primary font-label-mono text-xs rounded-full">Three.js</span>
+                  <span class="px-3 py-1 bg-secondary/20 text-secondary font-label-mono text-xs rounded-full">Digital
+                    Twin</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md mb-2">
+                  Wind Turbine Digital Twin
+                </h3>
+                <p class="text-on-surface-variant max-w-md">
+                  Real-time monitoring system using 3D visualization and IoT
+                  telemetry.
+                </p>
+              </div>
+            </div>
+            <!-- Duplicate Set for Seamless Loop -->
+            <div
+              class="min-w-[85%] md:min-w-[60%] snap-center group relative rounded-3xl overflow-hidden glass-panel border-white/5 shrink-0">
+              <div class="aspect-video relative overflow-hidden">
+                <img alt="iGaming Platform"
+                  class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                  src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqABWnXnqsrVEobWrlb1zctofW_zOSqexXX0rcQze54t4pQlV9ZtvCdbiDwofF7WDy7bP-dUZxg2Hsh23yc0wtvxWlTNo0BKjLUCExMawPml18eJB-ND6wH2jyDt6xPoJbpyQ9p3M7DVsEwneuFmbY2xtoZ8Ql2t2exclJR-Hic5Q9C6Kf7AsmyijbBg8QUVzlTVoA0fdsLi86hT-CqX5ioZzoYhnaK5fH_4eb9-cDSDHpwtPq4ZGRygM1n1bMTOxccCvQfTt7r0k" />
+                <div class="absolute inset-0 bg-gradient-to-t from-surface via-transparent to-transparent opacity-80">
+                </div>
+              </div>
+              <div class="absolute bottom-0 p-8 w-full">
+                <div class="flex gap-2 mb-4">
+                  <span
+                    class="px-3 py-1 bg-primary/20 text-primary font-label-mono text-xs rounded-full">WebSockets</span>
+                  <span
+                    class="px-3 py-1 bg-tertiary-container/20 text-tertiary font-label-mono text-xs rounded-full">Real-time</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md mb-2">
+                  iGaming Platform
+                </h3>
+                <p class="text-on-surface-variant max-w-md">
+                  Next-gen iGaming ecosystem with real-time odds and seamless
+                  betting workflows.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="w-full max-w-md mx-auto h-1 bg-white/5 rounded-full overflow-hidden mt-8">
+          <div
+            class="h-full bg-gradient-to-r from-primary to-secondary w-1/3 rounded-full shadow-[0_0_10px_rgba(173,198,255,0.5)] transition-all duration-300"
+            id="progress-bar"></div>
+        </div>
+      </div>
+    </section>
+    <!-- Experience Timeline -->
+    <section class="py-section-gap max-w-container-max mx-auto px-margin-safe" id="experience">
+      <div class="text-center mb-16">
+        <span class="font-label-mono text-label-mono text-primary uppercase tracking-[0.2em]">Career Journey</span>
+        <h2 class="font-headline-lg text-headline-lg mt-2">
+          Professional Experience
+        </h2>
+      </div>
+      <div
+        class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-primary before:via-secondary before:to-transparent">
+        <!-- Experience 1 -->
+        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+          <div
+            class="flex items-center justify-center w-10 h-10 rounded-full border border-primary bg-surface shadow-primary shadow-sm z-10 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+            <span class="material-symbols-outlined text-primary scale-75">work</span>
+          </div>
+          <div
+            class="w-[calc(100%-4rem)] md:w-[45%] glass-panel p-8 rounded-2xl group-hover:border-primary/40 transition-colors">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <time class="font-label-mono text-xs text-secondary">2022 - PRESENT</time>
+                <h3 class="font-headline-md text-2xl text-on-surface mt-1">
+                  GammaStack
+                </h3>
+                <p class="text-primary font-body-md">
+                  Senior Frontend Engineer
+                </p>
+              </div>
+            </div>
+            <ul class="text-on-surface-variant space-y-2 text-sm list-disc list-inside">
+              <li>Leading the migration of legacy platforms to Next.js</li>
+              <li>Architecting reusable UI component libraries</li>
+              <li>Optimizing bundle sizes by 40% using code splitting</li>
+            </ul>
+          </div>
+        </div>
+        <!-- Experience 2 -->
+        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+          <div
+            class="flex items-center justify-center w-10 h-10 rounded-full border border-secondary bg-surface shadow-secondary shadow-sm z-10 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+            <span class="material-symbols-outlined text-secondary scale-75">rocket_launch</span>
+          </div>
+          <div
+            class="w-[calc(100%-4rem)] md:w-[45%] glass-panel p-8 rounded-2xl group-hover:border-secondary/40 transition-colors">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <time class="font-label-mono text-xs text-secondary">2020 - 2022</time>
+                <h3 class="font-headline-md text-2xl text-on-surface mt-1">
+                  TaskCraft Technologies
+                </h3>
+                <p class="text-secondary font-body-md">Frontend Developer</p>
+              </div>
+            </div>
+            <p class="text-on-surface-variant text-sm">
+              Developed mission-critical OMS portals and custom visualization
+              tools for fintech clients.
+            </p>
+          </div>
+        </div>
+        <!-- Experience 3 -->
+        <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group">
+          <div
+            class="flex items-center justify-center w-10 h-10 rounded-full border border-tertiary bg-surface shadow-tertiary shadow-sm z-10 shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+            <span class="material-symbols-outlined text-tertiary scale-75">code</span>
+          </div>
+          <div
+            class="w-[calc(100%-4rem)] md:w-[45%] glass-panel p-8 rounded-2xl group-hover:border-tertiary/40 transition-colors">
+            <div class="flex justify-between items-start mb-4">
+              <div>
+                <time class="font-label-mono text-xs text-secondary">2018 - 2020</time>
+                <h3 class="font-headline-md text-2xl text-on-surface mt-1">
+                  Yash Technologies
+                </h3>
+                <p class="text-tertiary font-body-md">Associate Engineer</p>
+              </div>
+            </div>
+            <p class="text-on-surface-variant text-sm">
+              Contributed to large-scale enterprise ERP systems and
+              modernizing web interfaces.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Skills Section -->
+    <section class="py-section-gap overflow-hidden bg-surface-container-highest/10">
+      <div class="max-w-container-max mx-auto px-margin-safe mb-12 text-center">
+        <h2 class="font-headline-lg text-headline-lg">Technical Arsenal</h2>
+      </div>
+      <div class="flex overflow-hidden space-x-12 select-none group">
+        <div class="flex space-x-12 animate-marquee py-4">
+          <span
+            class="text-display-lg font-headline-lg text-outline/20 hover:text-primary transition-colors cursor-default">REACT.JS</span>
+          <span
+            class="text-display-lg font-headline-lg text-outline/20 hover:text-secondary transition-colors cursor-default">NEXT.JS</span>
+          <span
+            class="text-display-lg font-headline-lg text-outline/20 hover:text-tertiary transition-colors cursor-default">TYPESCRIPT</span>
+          <span
+            class="text-display-lg font-headline-lg text-outline/20 hover:text-primary transition-colors cursor-default">TAILWIND</span>
+          <span
+            class="text-display-lg font-headline-lg text-outline/20 hover:text-secondary transition-colors cursor-default">THREE.JS</span>
+        </div>
+        <div aria-hidden="true" class="flex space-x-12 animate-marquee py-4">
+          <span
+            class="text-display-lg font-headline-lg text-outline/20 hover:text-primary transition-colors cursor-default">REACT.JS</span>
+          <span
+            class="text-display-lg font-headline-lg text-outline/20 hover:text-secondary transition-colors cursor-default">NEXT.JS</span>
+          <span
+            class="text-display-lg font-headline-lg text-outline/20 hover:text-tertiary transition-colors cursor-default">TYPESCRIPT</span>
+          <span
+            class="text-display-lg font-headline-lg text-outline/20 hover:text-primary transition-colors cursor-default">TAILWIND</span>
+          <span
+            class="text-display-lg font-headline-lg text-outline/20 hover:text-secondary transition-colors cursor-default">THREE.JS</span>
+        </div>
+      </div>
+    </section>
+    <!-- Contact Section -->
+    <section class="py-section-gap max-w-container-max mx-auto px-margin-safe" id="contact">
+      <div class="relative glass-panel rounded-[2rem] p-12 md:p-20 overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-primary/5 blur-[100px] pointer-events-none"></div>
+        <div class="grid lg:grid-cols-2 gap-20 relative z-10">
+          <div>
+            <h2 class="font-headline-lg text-headline-lg mb-6">
+              Let's build the
+              <span class="text-primary">future</span> together.
+            </h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant mb-12">
+              Have a project in mind or just want to chat about the latest web
+              trends? Drop me a message and I'll get back to you within 24
+              hours.
+            </p>
+            <div class="space-y-6">
+              <div class="flex items-center gap-4 text-primary">
+                <span class="material-symbols-outlined p-3 glass-panel rounded-full">mail</span>
+                <span class="font-label-mono">ketanwachkar@gmail.com</span>
+              </div>
+              <div class="flex items-center gap-4 text-secondary">
+                <span class="material-symbols-outlined p-3 glass-panel rounded-full">location_on</span>
+                <span class="font-label-mono" data-location="Indore, India">Indore, India</span>
+              </div>
+            </div>
+          </div>
+          <form action="https://formsubmit.co/ketanwachkar@gmail.com" method="POST" class="space-y-6">
+            <!-- Add a honeypot field to prevent spam (optional but recommended by formsubmit) -->
+            <input type="text" name="_honey" style="display:none">
+            <!-- Disable captcha for seamless experience -->
+            <input type="hidden" name="_captcha" value="false">
+
+            <div class="space-y-2">
+              <label class="font-label-mono text-xs uppercase text-outline">Full Name</label>
+              <input
+                class="w-full bg-surface-container-high/50 border border-white/5 rounded-xl px-6 py-4 focus:border-primary focus:ring-0 transition-all outline-none"
+                placeholder="Name" type="text" name="name" required />
+            </div>
+            <div class="space-y-2">
+              <label class="font-label-mono text-xs uppercase text-outline">Email Address</label>
+              <input
+                class="w-full bg-surface-container-high/50 border border-white/5 rounded-xl px-6 py-4 focus:border-primary focus:ring-0 transition-all outline-none"
+                placeholder="yourEmail@example.com" type="email" name="email" required />
+            </div>
+            <div class="space-y-2">
+              <label class="font-label-mono text-xs uppercase text-outline">Project Details</label>
+              <textarea
+                class="w-full bg-surface-container-high/50 border border-white/5 rounded-xl px-6 py-4 focus:border-primary focus:ring-0 transition-all outline-none"
+                placeholder="Tell me about your project..." rows="4" name="message" required></textarea>
+            </div>
+            <button
+              class="w-full py-4 bg-primary text-on-primary font-headline-md rounded-xl hover:shadow-[0_0_30px_rgba(173,198,255,0.4)] transition-all flex items-center justify-center gap-3 active:scale-[0.98]">
+              Send Message
+              <span class="material-symbols-outlined">send</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Footer -->
+  <footer
+    class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-white/5 w-full py-section-gap">
+    <div class="flex flex-col md:flex-row justify-between items-center max-w-container-max mx-auto px-margin-safe">
+      <div class="mb-8 md:mb-0">
+        <div class="font-headline-md text-primary mb-2">KW</div>
+        <p class="font-label-mono text-label-mono text-secondary">
+          © 2024 Ketan Wachkar. Engineered for the web.
+        </p>
+      </div>
+      <div class="flex gap-8 font-label-mono text-label-mono">
+        <a class="text-outline hover:text-primary transition-colors hover:-translate-y-0.5 transition-transform"
+          href="#">GitHub</a>
+        <a class="text-outline hover:text-primary transition-colors hover:-translate-y-0.5 transition-transform"
+          href="#">LinkedIn</a>
+        <a class="text-outline hover:text-primary transition-colors hover:-translate-y-0.5 transition-transform"
+          href="#">Twitter</a>
+        <a class="text-outline hover:text-primary transition-colors hover:-translate-y-0.5 transition-transform"
+          href="#">Codepen</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // Project slider manual scroll progress indicator logic
+    const slider = document.getElementById("project-slider");
+    const progressBar = document.getElementById("progress-bar");
+
+    if (slider && progressBar) {
+      slider.addEventListener("scroll", () => {
+        const scrollPercent =
+          (slider.scrollLeft / (slider.scrollWidth - slider.clientWidth)) *
+          100;
+        progressBar.style.width = `${Math.min(100, Math.max(10, scrollPercent))}%`;
+      });
+    }
+  </script>
+</body>
+
+</html>
